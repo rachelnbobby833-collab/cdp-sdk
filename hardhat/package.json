@@ -1,0 +1,20 @@
+{
+  "name": "monad-contract-verify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hardhat setup for compiling and verifying contracts on Monad mainnet (BlockVision / MonadVision)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "check:network": "hardhat run scripts/check-network.ts --network monad",
+    "check:verified": "hardhat run scripts/list-verified.ts",
+    "verify": "hardhat verify --network monad"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-verify": "^2.1.0",
+    "@types/node": "^20.19.0",
+    "dotenv": "^16.4.7",
+    "hardhat": "^2.26.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  }
+}

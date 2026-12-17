@@ -101,5 +101,11 @@ openapi_preprocessed.yaml
 # Build Output
 target/
 
+# Hardhat
+hardhat/artifacts/
+hardhat/cache/
+hardhat/typechain-types/
+hardhat/coverage/
+
 # Env files
 **/.env
