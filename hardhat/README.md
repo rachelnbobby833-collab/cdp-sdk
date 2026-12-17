@@ -14,11 +14,13 @@ cd hardhat
 npm install
 ```
 
-Put the source of the deployed contract under `contracts/` (delete the placeholder
-`Counter.sol` first). The compiler settings in `hardhat.config.ts` must match the
-ones used at deployment — compiler version, optimizer, `evmVersion` and
-`metadata.bytecodeHash` — otherwise verification fails with a bytecode/metadata
-mismatch.
+Put the source of the deployed contract under `contracts/`. Each contract is compiled
+with the settings in `hardhat.config.ts`; they must match the settings used at
+deployment — compiler version, optimizer, `evmVersion` and `metadata.bytecodeHash` —
+or verification fails with a bytecode/metadata mismatch. The config currently has:
+
+- `0.8.30` — optimizer on (200 runs), `osaka`, `ipfs` metadata
+- `0.8.13` — optimizer on (200 runs), `london`, `ipfs` metadata (`WrappedMonad.sol`)
 
 ## RPC endpoint
 
@@ -40,17 +42,9 @@ npm run check:network
 
 ```bash
 npx hardhat verify --network monad \
-  --contract contracts/Counter.sol:Counter \
+  --contract contracts/WrappedMonad.sol:WrappedMonad \
   <address> \
   [...constructorArgs]
-```
-
-Example:
-
-```bash
-npx hardhat verify --network monad \
-  --contract contracts/Counter.sol:Counter \
-  0x60511f775dD4287a78d338a0727DF49363db5B33
 ```
 
 After a successful run the contract is visible as verified at
@@ -73,13 +67,20 @@ curl --request GET \
   --header "x-api-key: $BLOCKVISION_API_KEY"
 ```
 
+Contract details for a single address:
+
+```bash
+curl --request GET \
+  --url 'https://api.blockvision.org/v2/monad/contract/detail?address=<address>' \
+  --header "x-api-key: $BLOCKVISION_API_KEY"
+```
+
 ## Notes
 
 - Verification submission goes to `https://sourcify-api-monad.blockvision.org/`
   (the trailing slash matters). `etherscan` is disabled because no Etherscan API
   key is needed.
-- BlockVision's REST API (`https://api.blockvision.org/v2/monad/verified/contracts`)
-  is a read-only listing of verified contracts and requires an `x-api-key` header;
+- BlockVision's REST API (`https://api.blockvision.org/v2/monad/...`) is read-only;
   it is not used for submitting verification.
 - If the transaction just confirmed, wait ~10–15 seconds before verifying.
 - A reported verification error can be misleading; check the MonadVision address

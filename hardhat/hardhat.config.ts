@@ -10,18 +10,35 @@ const config: HardhatUserConfig = {
   solidity: {
     // Must match the settings the contract was deployed with, or verification
     // fails on a bytecode/metadata mismatch.
-    version: "0.8.30",
-    settings: {
-      evmVersion: "osaka",
-      optimizer: {
-        enabled: true,
-        runs: 200,
+    compilers: [
+      {
+        version: "0.8.30",
+        settings: {
+          evmVersion: "osaka",
+          optimizer: {
+            enabled: true,
+            runs: 200,
+          },
+          // Sourcify verification needs the full metadata hash in the bytecode.
+          metadata: {
+            bytecodeHash: "ipfs",
+          },
+        },
       },
-      // Sourcify verification needs the full metadata hash in the bytecode.
-      metadata: {
-        bytecodeHash: "ipfs",
+      {
+        // WrappedMonad.sol requires 0.8.13.
+        version: "0.8.13",
+        settings: {
+          optimizer: {
+            enabled: true,
+            runs: 200,
+          },
+          metadata: {
+            bytecodeHash: "ipfs",
+          },
+        },
       },
-    },
+    ],
   },
   networks: {
     monad: {
