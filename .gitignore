@@ -59,6 +59,9 @@ _types
 
 # TypeScript
 *.tsbuildinfo
+typescript/artifacts/
+typescript/cache/
+typescript/typechain-types/
 typescript/docs
 typescript/docs-md
 
