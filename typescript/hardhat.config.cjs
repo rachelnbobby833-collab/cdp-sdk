@@ -1,3 +1,4 @@
+// Hardhat configuration for compiling and verifying contracts on Monad.
 require("@nomicfoundation/hardhat-verify");
 
 module.exports = {
